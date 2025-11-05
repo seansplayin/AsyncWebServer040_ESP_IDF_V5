@@ -1,0 +1,27 @@
+#ifndef WEBSERVERMANAGER_H
+#define WEBSERVERMANAGER_H
+#include <RTClib.h>
+#include <ESPAsyncWebServer.h>
+#include "TemperatureControl.h" // Include TemperatureControl header
+extern AsyncWebServer server;
+extern AsyncWebSocket ws;
+void setupRoutes();
+void initWebSocket();
+void handleWebSocketMessage(void *arg, uint8_t *data, size_t len);
+void broadcastMessageOverWebSocket(const String& message, const String& messageType);
+void startServer();
+void setupLogDataRoute();
+void updateAllRuntimes();
+String prepareLogData(int pumpIndex, String timeframe);
+unsigned long aggregateDailyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregatePreviousDailyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregateMonthlyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregatePreviousMonthlyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregateYearlyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregatePreviousYearlyLogsReport(int pumpIndex, DateTime currentTime);
+unsigned long aggregateDecadeLogsReport(int pumpIndex, DateTime currentTime);
+
+// **New: Function to Send Updated Temperatures**
+void sendUpdatedTemperatures();
+
+#endif // WEBSERVERMANAGER_H
